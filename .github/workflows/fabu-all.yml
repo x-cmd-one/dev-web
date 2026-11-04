@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     # - cron: '0 19 * * *'  # 03:00
-    - cron: '0 22 * * *'  # 06:00
+    - cron: '15 23 * * *'
   
 
 jobs:
