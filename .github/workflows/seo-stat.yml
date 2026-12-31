@@ -1,0 +1,20 @@
+name: seo-stat
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 0 * * 1'  # 周一 08:40 (UTC+8)
+
+jobs:
+  Bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ___X_CMD_GHACTION_X: beta
+      github_token: ${{ secrets.X_GITHUB_TOKEN }}
+      git_user: agent-zero
+      git_email: 0@x-cmd.com
+    steps:
+      - name: main
+        uses: x-cmd/action@v0
+        with:
+          code: x ws seo-stat

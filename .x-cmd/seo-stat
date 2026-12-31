@@ -1,0 +1,19 @@
+# shellcheck shell=dash
+
+(
+    # Section: Arg
+    WORK_DIR="$(x wsroot)"
+    owner_repo=x-cmd/official-doc
+    ref=main
+
+    # Section: Main
+    [ -n "$github_token" ] || {
+        printf "%s\n" "Error Token"
+        exit 1
+    }
+    GH_TOKEN="$github_token" command gh repo clone --no-upstream \
+        "https://github.com/${owner_repo}.git" "$WORK_DIR/.x-cmd/webapp" -- --depth 1 --branch "$ref" || exit 1
+    x cd "$WORK_DIR/.x-cmd/webapp" || exit 1
+
+    x ws seo-stat
+)
